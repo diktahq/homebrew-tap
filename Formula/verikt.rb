@@ -5,21 +5,21 @@
 class Verikt < Formula
   desc "Your architecture, in every agent session"
   homepage "https://github.com/diktahq/verikt"
-  version "0.2.2"
+  version "0.3.0"
   license "Elastic-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/diktahq/verikt/releases/download/v0.2.2/verikt_0.2.2_darwin_amd64.tar.gz"
-      sha256 "0e62477f8105bce6d294a233fe3d9a9645195a2e8a9be887dce0bdec53d260df"
+      url "https://github.com/diktahq/verikt/releases/download/v0.3.0/verikt_0.3.0_darwin_amd64.tar.gz"
+      sha256 "1916bb8fc16f7871914d3504739cf8319d4ddf4ac1b99400b79f16bea2a1be3e"
 
       define_method(:install) do
         bin.install "verikt"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/diktahq/verikt/releases/download/v0.2.2/verikt_0.2.2_darwin_arm64.tar.gz"
-      sha256 "670eb7b45352c2d6adfaacb0165f5a5f182527a97bba33fc02f71b5997343661"
+      url "https://github.com/diktahq/verikt/releases/download/v0.3.0/verikt_0.3.0_darwin_arm64.tar.gz"
+      sha256 "64ae72d43a7c8b02e652a52161b20feadd8050f6bb5c6dd0f14206a69eb70ecf"
 
       define_method(:install) do
         bin.install "verikt"
@@ -29,23 +29,27 @@ class Verikt < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/diktahq/verikt/releases/download/v0.2.2/verikt_0.2.2_linux_amd64.tar.gz"
-      sha256 "95c5774ca049471012fc47219153d94073ce1a8d1f2e50837a378d32272170f8"
+      url "https://github.com/diktahq/verikt/releases/download/v0.3.0/verikt_0.3.0_linux_amd64.tar.gz"
+      sha256 "63a983040c92651d3f6429159721cb215dd85568effd7317995a6df76020f3b3"
       define_method(:install) do
         bin.install "verikt"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/diktahq/verikt/releases/download/v0.2.2/verikt_0.2.2_linux_arm64.tar.gz"
-      sha256 "3154204d19964c0982f97794330e801b716938f5c3b42d37f1a06f0df32c9a95"
+      url "https://github.com/diktahq/verikt/releases/download/v0.3.0/verikt_0.3.0_linux_arm64.tar.gz"
+      sha256 "5f4661d280e15f9a72aa7ed83c776c75f7dd6049283627dd841f4f32f31b3911"
       define_method(:install) do
         bin.install "verikt"
       end
     end
   end
 
-  def post_install
-    system "#{bin}/verikt", "setup"
+  def caveats
+    <<~EOS
+      verikt does not change your agent configuration on install.
+      To register verikt with your coding agents, run:
+        verikt setup
+    EOS
   end
 
   test do
