@@ -1,57 +1,38 @@
-# typed: false
-# frozen_string_literal: true
-
 class Edikt < Formula
-desc "Governance layer for agentic engineering"
-homepage "https://github.com/diktahq/edikt"
-license "Elastic-2.0"
-version "0.9.1"
-
-on_macos do
-  on_arm do
-    url "https://github.com/diktahq/edikt/releases/download/v0.9.1/edikt-v0.9.1-darwin-arm64.tar.gz"
-    sha256 "51cc7c51a7321b56616a0596ca900c67545ddecac53a2924b6d1dea629f06fd0"
+  desc "Governance layer for agentic engineering"
+  homepage "https://github.com/diktahq/edikt"
+  license "Elastic-2.0"
+  version "1.0.0"
+  on_macos do
+    on_arm do
+      url "https://github.com/diktahq/edikt/releases/download/v1.0.0/edikt-v1.0.0-darwin-arm64.tar.gz"
+      sha256 "58bcccb410f9a4e9eb2914df56ddeaa936503b9d599910961627af7024cbbe12"
+    end
+    on_intel do
+      url "https://github.com/diktahq/edikt/releases/download/v1.0.0/edikt-v1.0.0-darwin-amd64.tar.gz"
+      sha256 "ad979fdb5dbc0a7264c65fa376a21dd504ad4b2f21dcf3cf840dfcb328ee7520"
+    end
   end
-  on_intel do
-    url "https://github.com/diktahq/edikt/releases/download/v0.9.1/edikt-v0.9.1-darwin-amd64.tar.gz"
-    sha256 "e0897d6a9ca984f004192eed6709ac4f44ed039cef61129fd4a07ee5b84c0d39"
+  on_linux do
+    on_arm do
+      url "https://github.com/diktahq/edikt/releases/download/v1.0.0/edikt-v1.0.0-linux-arm64.tar.gz"
+      sha256 "e2dae9e4507d2c2b52ebdcfedee65db4f5e5b3d31e805ad99d7aa0961c1ebe1b"
+    end
+    on_intel do
+      url "https://github.com/diktahq/edikt/releases/download/v1.0.0/edikt-v1.0.0-linux-amd64.tar.gz"
+      sha256 "5c07c9883a0e908604c37246bb4d2fe1e9c5c1a5d2d64524809afa55a7bec0c3"
+    end
   end
-end
 
-on_linux do
-  on_arm do
-    url "https://github.com/diktahq/edikt/releases/download/v0.9.1/edikt-v0.9.1-linux-arm64.tar.gz"
-    sha256 "355520ad14be0ea5dac1709e9c89a032b66857a6828e18b64c92bddd530dbb5b"
+  def install
+    bin.install "bin/edikt"
   end
-  on_intel do
-    url "https://github.com/diktahq/edikt/releases/download/v0.9.1/edikt-v0.9.1-linux-amd64.tar.gz"
-    sha256 "fcdbaa213618d994d6b0dab2e5d471db28a301fb7e90732f5eff35ed143a7a2f"
+
+  def caveats
+    "Install the payload with edikt install v1.0.0 and edikt use v1.0.0"
   end
-end
 
-def install
-  bin.install "bin/edikt"
-end
-
-def caveats
-  <<~EOS
-    Homebrew installed the edikt LAUNCHER only. The payload — commands,
-    agents, hooks and rule packs — is a separate download:
-
-      edikt install v0.9.1
-      edikt use v0.9.1
-
-    Then run /edikt:init from Claude Code inside a project.
-
-    The two halves upgrade independently:
-      brew upgrade edikt   updates the launcher
-      edikt upgrade        updates the payload
-
-    Neither updates the other, so run both when moving versions.
-  EOS
-end
-
-test do
-  assert_match version.to_s, shell_output("#{bin}/edikt version")
-end
+  test do
+    assert_match version.to_s, shell_output("#{bin}/edikt version --binary")
+  end
 end
