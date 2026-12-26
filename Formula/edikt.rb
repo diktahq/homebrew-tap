@@ -2,25 +2,25 @@ class Edikt < Formula
   desc "Governance layer for agentic engineering"
   homepage "https://github.com/diktahq/edikt"
   license "Elastic-2.0"
-  version "1.0.0"
+  version "1.0.1"
   on_macos do
     on_arm do
-      url "https://github.com/diktahq/edikt/releases/download/v1.0.0/edikt-v1.0.0-darwin-arm64.tar.gz"
-      sha256 "58bcccb410f9a4e9eb2914df56ddeaa936503b9d599910961627af7024cbbe12"
+      url "https://github.com/diktahq/edikt/releases/download/v1.0.1/edikt-v1.0.1-darwin-arm64.tar.gz"
+      sha256 "6867c04ec1ed824c382eb03b882ed5f5b186f950e72202fbba8383b0ea9de1b9"
     end
     on_intel do
-      url "https://github.com/diktahq/edikt/releases/download/v1.0.0/edikt-v1.0.0-darwin-amd64.tar.gz"
-      sha256 "ad979fdb5dbc0a7264c65fa376a21dd504ad4b2f21dcf3cf840dfcb328ee7520"
+      url "https://github.com/diktahq/edikt/releases/download/v1.0.1/edikt-v1.0.1-darwin-amd64.tar.gz"
+      sha256 "76cc20dff521660fb974a094bc0e31a324d30bfa91432b9bf006bb1b9bfe8fae"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/diktahq/edikt/releases/download/v1.0.0/edikt-v1.0.0-linux-arm64.tar.gz"
-      sha256 "e2dae9e4507d2c2b52ebdcfedee65db4f5e5b3d31e805ad99d7aa0961c1ebe1b"
+      url "https://github.com/diktahq/edikt/releases/download/v1.0.1/edikt-v1.0.1-linux-arm64.tar.gz"
+      sha256 "adb3eccd6094c5b87acd4f0e082a8971a80ef259c4b5a30078dc6092e35a2a6f"
     end
     on_intel do
-      url "https://github.com/diktahq/edikt/releases/download/v1.0.0/edikt-v1.0.0-linux-amd64.tar.gz"
-      sha256 "5c07c9883a0e908604c37246bb4d2fe1e9c5c1a5d2d64524809afa55a7bec0c3"
+      url "https://github.com/diktahq/edikt/releases/download/v1.0.1/edikt-v1.0.1-linux-amd64.tar.gz"
+      sha256 "bd55237f052b05151486bb84b03db1dfc2c42727b3187b260bb31d53e7999ee2"
     end
   end
 
@@ -29,7 +29,7 @@ class Edikt < Formula
   end
 
   def caveats
-    "Install the payload with edikt install v1.0.0 and edikt use v1.0.0"
+    "Install the payload with edikt install v1.0.1 and edikt use v1.0.1"
   end
 
   test do
